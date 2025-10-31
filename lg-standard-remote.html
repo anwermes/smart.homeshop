@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ريموت LG القياسي الذكي - متجر الإلكترونيات</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .product-detail {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .product-image {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e44d26;
+            margin: 20px 0;
+        }
+        .btn-buy {
+            background-color: #e44d26;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-buy:hover {
+            background-color: #c73e1a;
+            transform: translateY(-2px);
+        }
+        .features {
+            margin-top: 30px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .feature-item i {
+            color: #e44d26;
+            margin-left: 15px;
+            font-size: 20px;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #e44d26;
+            border-color: #e44d26;
+            color: white;
+        }
+        .nav-tabs .nav-link {
+            color: #e44d26;
+            border: 1px solid #e44d26;
+            margin-left: 5px;
+        }
+        .tab-content {
+            margin-top: 20px;
+        }
+        .back-to-shop {
+            margin: 30px 0;
+            text-align: center;
+        }
+        .back-to-shop a {
+            color: #e44d26;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .back-to-shop a:hover {
+            color: #c73e1a;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-dark text-white py-3">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <a href="new_index.html" class="text-white text-decoration-none">
+                        <i class="fas fa-arrow-right ml-2"></i> العودة للمتجر
+                    </a>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h1 class="m-0">متجر الإلكترونيات</h1>
+                </div>
+                <div class="col-md-4 text-left">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="product-detail">
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="ريموت LG القياسي الذكي.jpeg" alt="ريموت LG القياسي الذكي" class="product-image">
+                </div>
+                <div class="col-md-6">
+                    <h2>ريموت LG القياسي الذكي</h2>
+                    <div class="rating mb-3">
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star text-warning"></i>
+                        <i class="fas fa-star-half-alt text-warning"></i>
+                        <span class="mr-2">(4.5)</span>
+                        <span class="text-muted">(120 تقييم)</span>
+                    </div>
+                    <div class="price">99 شيكل</div>
+                    <p class="lead">ريموت أساسي ذكي لشاشات LG، مع أزرار مخصصة للتطبيقات الشائعة.</p>
+
+                    <div class="features">
+                        <h4>المميزات الرئيسية:</h4>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>تصميم مريح وسهل الاستخدام</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>أزرار مخصصة للتطبيقات الشائعة (نيتفليكس، يوتيوب، إلخ)</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>متوافق مع جميع أجهزة تلفزيون LG الذكية</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>وظيفة التحكم الصوتي</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>تقنية البلوتوث للاتصال الموثوق</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mt-4">
+                        <div class="quantity mr-3">
+                            <label for="quantity" class="form-label">الكمية:</label>
+                            <input type="number" class="form-control" id="quantity" value="1" min="1" style="width: 80px;">
+                        </div>
+                        <button class="btn btn-danger btn-buy">
+                            <i class="fas fa-shopping-cart ml-2"></i> أضف للسلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12">
+                    <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab" aria-controls="description" aria-selected="true">الوصف</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab" aria-controls="specs" aria-selected="false">المواصفات</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab" aria-controls="reviews" aria-selected="false">التقييمات</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="productTabsContent">
+                        <div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="description-tab">
+                            <h4 class="mt-3">وصف المنتج</h4>
+                            <p>ريموت LG القياسي الذكي هو التحكم الرسمي لأجهزة تلفزيون LG الذكية. يتميز بتصميمه الأنيق والمريح الذي يسهل الاستخدام لجميع أفراد العائلة. يحتوي على أزرار مخصصة للوصول السريع للتطبيقات الشائعة مثل نيتفليكس ويوتيوب وأمازون برايم فيديو.</p>
+                            <p>يدعم الريموت التحكم الصوتي عبر مساعد Google و Alexa، مما يتيح لك التحكم في التلفزيون والأجهزة المتصلة به باستخدام الأوامر الصوتية. يعمل بتقنية البلوتوث المتقدمة لضمان اتصال موثوق وسريع الاستجابة حتى من مسافة بعيدة.</p>
+                            <p>بطارية الريموت تدوم لفترات طويلة بفضل تقنية توفير الطاقة الذكية، كما أنه يتوافق مع جميع موديلات أجهزة تلفزيون LG الذكية الصادرة بعد عام 2016.</p>
+                        </div>
+                        <div class="tab-pane fade" id="specs" role="tabpanel" aria-labelledby="specs-tab">
+                            <h4 class="mt-3">المواصفات التقنية</h4>
+                            <ul>
+                                <li>النوع: ريموت تحكم عن بعد ذكي</li>
+                                <li>العلامة التجارية: LG</li>
+                                <li>التوافق: أجهزة تلفزيون LG الذكية (موديلات 2016 فما فوق)</li>
+                                <li>تقنية الاتصال: بلوتوث</li>
+                                <li>الميزات: تحكم صوتي، أزرار مخصصة للتطبيقات</li>
+                                <li>البطارية: بطاريات AA (غير مشمولة)</li>
+                                <li>الأبعاد: 17.5 × 5 × 2.5 سم</li>
+                                <li>الوزن: 95 جرام</li>
+                                <li>اللون: أسود</li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
+                            <h4 class="mt-3">تقييمات العملاء</h4>
+                            <div class="review mb-4 pb-3 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h5>أحمد محمد</h5>
+                                        <div class="rating mb-2">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                        </div>
+                                    </div>
+                                    <span class="text-muted">منذ شهر</span>
+                                </div>
+                                <p>ريموت ممتاز وسهل الاستخدام، التحكم الصوتي يعمل بكفاءة عالية والتصميم مريح جداً في اليد.</p>
+                            </div>
+                            <div class="review mb-4 pb-3 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h5>سارة أحمد</h5>
+                                        <div class="rating mb-2">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="far fa-star text-warning"></i>
+                                        </div>
+                                    </div>
+                                    <span class="text-muted">منذ شهرين</span>
+                                </div>
+                                <p>جودة ممتازة وسعر معقول. الأزرار المخصصة للتطبيقات ميزة رائعة ووفرت علي الكثير من الوقت.</p>
+                            </div>
+                            <div class="review">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h5>خالد سالم</h5>
+                                        <div class="rating mb-2">
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star text-warning"></i>
+                                            <i class="fas fa-star-half-alt text-warning"></i>
+                                        </div>
+                                    </div>
+                                    <span class="text-muted">منذ 3 أشهر</span>
+                                </div>
+                                <p>ريموت أصلي وجودة عالية، لكن كان من الأفضل لو كانت البطارية قابلة للشحن بدلاً من استخدام بطاريات AA.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-to-shop">
+            <a href="new_index.html">
+                <i class="fas fa-arrow-right ml-2"></i> العودة للتسوق
+            </a>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>متجر الإلكترونيات</h5>
+                    <p>متجرك الموثوق لكل ما يتعلق بالإلكترونيات والأجهزة الذكية</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="new_index.html" class="text-white">الرئيسية</a></li>
+                        <li><a href="#" class="text-white">من نحن</a></li>
+                        <li><a href="#" class="text-white">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>تواصل معنا</h5>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <div class="text-center">
+                <p>&copy; 2023 متجر الإلكترونيات. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

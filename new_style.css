@@ -1,0 +1,129 @@
+/* الألوان والخطوط للموقع الجديد */
+:root {
+    --bs-primary: #7c3aed;     /* بنفسجي */
+    --bs-secondary: #1e293b;   /* رمادي داكن */
+    --bs-light: #f8f7ff;       /* أبيض بنفسجي فاتح */
+    --bs-accent: #f59e0b;      /* برتقالي */
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+}
+
+/* تغيير ألوان العناصر الرئيسية */
+.hero-section {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #4c1d95 100%);
+}
+
+.btn-primary {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.btn-primary:hover {
+    background-color: #6d28d9;
+    border-color: #6d28d9;
+}
+
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+}
+
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+}
+
+.product-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+.product-link:hover {
+    color: inherit;
+}
+
+.price-container {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.old-price {
+    font-size: 16px;
+    color: #777;
+    text-decoration: line-through;
+    margin-left: 10px;
+}
+
+.current-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--bs-accent);
+}
+
+.discount-badge {
+    display: inline-block;
+    background-color: var(--bs-accent);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card-footer {
+    background-color: white;
+    border-top: none;
+    padding: 0 15px 15px;
+}
+
+.feature-icon {
+    color: var(--bs-primary);
+}
+
+.price {
+    color: var(--bs-accent);
+    font-weight: bold;
+}
+
+/* تغيير شريط التنقل */
+.navbar {
+    background-color: var(--bs-secondary);
+}
+
+.nav-link {
+    color: white !important;
+}
+
+.nav-link:hover {
+    color: var(--bs-accent) !important;
+}
+
+/* تغيير الفوتر */
+footer {
+    background-color: var(--bs-secondary);
+    color: white;
+}
+
+/* تغيير ألوان الأقسام */
+.section-title {
+    color: var(--bs-primary);
+}
+
+/* تغيير لون الخلفية للقسم */
+.features-section {
+    background-color: var(--bs-light);
+}

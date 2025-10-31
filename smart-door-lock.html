@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قفل الباب الذكي - سمارت هوم غزة</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-detail {
+            padding: 40px 0;
+        }
+
+        .product-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .product-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .old-price {
+            font-size: 18px;
+            color: #777;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .current-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .product-features {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-tabs {
+            margin-top: 50px;
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .nav-tabs .nav-link {
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--secondary-color);
+            background-color: transparent;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .tab-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-widget h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            right: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            color: white;
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .product-gallery {
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            border: 2px solid transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover, .gallery-item.active {
+            border-color: var(--secondary-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--light-color);
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-right: none;
+            border-left: none;
+        }
+
+        .product-specs {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-specs li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-specs li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 600;
+        }
+
+        .security-features {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .security-feature {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .security-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(231, 76, 60, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+
+        .security-content {
+            flex-grow: 1;
+        }
+
+        .security-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .installation-guide {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .step {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+
+        .step-content {
+            flex-grow: 1;
+        }
+
+        .step-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .access-methods {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .access-method {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .access-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+            font-size: 20px;
+        }
+
+        .access-content {
+            flex-grow: 1;
+        }
+
+        .access-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .battery-info {
+            background-color: rgba(241, 196, 15, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-right: 4px solid #f1c40f;
+        }
+
+        .battery-info h4 {
+            color: #f39c12;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .battery-info h4 i {
+            margin-left: 10px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(248, 249, 250, 0.5);
+        }
+
+        .comparison-table .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .product-image {
+                margin-bottom: 30px;
+            }
+
+            .price-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .old-price {
+                margin-left: 0;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="new_index.html">
+                <i class="fas fa-home"></i> سمارت هوم غزة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html#products">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html#contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tel:097599160308">
+                            <i class="fas fa-phone"></i> دعم فني
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="product-image">
+                        <img src="قفل الباب الذكي.jpg" alt="قفل الباب الذكي" id="mainImage">
+                    </div>
+                    <div class="product-gallery">
+                        <div class="row mt-3">
+                            <div class="col-3">
+                                <div class="gallery-item active" onclick="changeImage('قفل الباب الذكي.jpg')">
+                                    <img src="قفل الباب الذكي.jpg" alt="قفل الباب الذكي">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('قفل الباب الذكي.jpg')">
+                                    <img src="قفل الباب الذكي.jpg" alt="قفل الباب الذكي - زاوية 2">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('قفل الباب الذكي.jpg')">
+                                    <img src="قفل الباب الذكي.jpg" alt="قفل الباب الذكي - زاوية 3">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('قفل الباب الذكي.jpg')">
+                                    <img src="قفل الباب الذكي.jpg" alt="قفل الباب الذكي - زاوية 4">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h1 class="mb-4">قفل الباب الذكي</h1>
+                    <div class="price-container">
+                        <span class="current-price">₪399.00</span>
+                    </div>
+                    <p class="lead">قفل إلكتروني ذكي يتحكم به عبر الهاتف، بدون الحاجة لمفتاح تقليدي. يوفر أماناً فائقًا وراحة في الاستخدام لمنزلك أو مكتبك.</p>
+
+                    <div class="quantity-selector mb-4">
+                        <div class="quantity-btn">-</div>
+                        <input type="number" class="quantity-input" value="1" min="1">
+                        <div class="quantity-btn">+</div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg mb-4 w-100">أضف للسلة</button>
+
+                    <div class="product-features">
+                        <h3 class="mb-4">المميزات الرئيسية</h3>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>تحكم عبر الهاتف</h4>
+                                <p>افتح وأغلق الباب من أي مكان في العالم باستخدام تطبيق الهاتف الذكي.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>بصمة الإصبع</h4>
+                                <p>فتح الباب ببصمة الإصبع لسرعة وراحة فائقة، مع إمكانية تخزين ما يصل إلى 100 بصمة.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-keyboard"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>لوحة مفاتيح رقمية</h4>
+                                <p>فتح الباب باستخدام رمز سري شخصي، مع إمكانية إنشاء رموز مؤقتة للضيوف.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>إشعارات فورية</h4>
+                                <p>تلقي إشعارات فورية عند فتح أو إغلاق الباب، مع سجل كامل لجميع عمليات الدخول.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs Section -->
+            <div class="product-tabs">
+                <ul class="nav nav-tabs" id="productTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">الوصف</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab">المواصفات</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="installation-tab" data-bs-toggle="tab" data-bs-target="#installation" type="button" role="tab">التثبيت</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button" role="tab">الأمان</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="productTabContent">
+                    <div class="tab-pane fade show active" id="description" role="tabpanel">
+                        <h3>وصف المنتج</h3>
+                        <p>قفل الباب الذكي هو الحل الأمثل لتأمين منزلك أو مكتبك مع توفير أقصى درجات الراحة والسهولة في الاستخدام. تم تصميم هذا القفل بتقنيات متقدمة تجمع بين الأمان الفائق والوصول السهل، مما يجعله الخيار المثالي للمنازل الذكية الحديثة.</p>
+                        <p>يتيح لك هذا القفل الذكي التحكم الكامل في الوصول إلى منزلك من خلال عدة طرق: تطبيق الهاتف الذكي، بصمة الإصبع، رمز PIN، أو المفتاح المادي التقليدي كخيار احتياطي. يمكنك إدارة الوصول عن بعد، ومنح إذن مؤقت للضيوف أو عمال الصيانة، ومراقبة جميع عمليات الدخول والخروج عبر تطبيق الهاتف.</p>
+                        <p>صُمم القفل ليكون متوافقاً مع معظم أنواع الأبواب القياسية، ويمكن تركيبه بسهولة كبديل مباشر للأقفال التقليدية. يعمل بالبطارية القابلة للشحن، مع عمر بطارية طويل يصل إلى عام كامل في ظل الاستخدام العادي.</p>
+                    </div>
+                    <div class="tab-pane fade" id="specs" role="tabpanel">
+                        <h3>المواصفات الفنية</h3>
+                        <ul class="product-specs">
+                            <li><span class="spec-label">المواد</span> <span>سبائك الألومنيوم عالية الجودة، الزنك المطلي</span></li>
+                            <li><span class="spec-label">الأبعاد</span> <span>65 × 70 × 305 ملم</span></li>
+                            <li><span class="spec-label">الوزن</span> <span>3.5 كجم</span></li>
+                            <li><span class="spec-label">طريقة الفتح</span> <span>تطبيق الهاتف، بصمة الإصبع، رمز PIN، مفتاح مادي</span></li>
+                            <li><span class="spec-label">سعة تخزين البصمات</span> <span>حتى 100 بصمة</span></li>
+                            <li><span class="spec-label">سعة تخزين رموز PIN</span> <span>حتى 50 رمز</span></li>
+                            <li><span class="spec-label">نوع البطارية</span> <span>بطارية ليثيوم أيون قابلة للشحن</span></li>
+                            <li><span class="spec-label">عمر البطارية</span> <span>حتى 12 شهر في الاستخدام العادي</span></li>
+                            <li><span class="spec-label">الاتصال</span> <span>بلوتوث 5.0، Wi-Fi (مع optional gateway)</span></li>
+                            <li><span class="spec-label">درجة الحماية</span> <span>IP65 (مقاوم للماء والغبار)</span></li>
+                            <li><span class="spec-label">درجة الحرارة التشغيلية</span> <span>-25°C إلى 55°C</span></li>
+                            <li><span class="spec-label">التوافق</span> <span>متوافق مع أغلب الأبواب القياسية (سمك 35-60 ملم)</span></li>
+                        </ul>
+                    </div>
+                    <div class="tab-pane fade" id="installation" role="tabpanel">
+                        <h3>دليل التثبيت</h3>
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>تحضير الباب</h4>
+                                <p>تأكد من أن بابك متوافق مع مواصفات القفل (سمك 35-60 ملم). قم بإزالة القفل الحالي ونظّف منطقة التركيب جيداً.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>تركيب القفل</h4>
+                                <p>ثبّت الجزء الخارجي من القفل على الباب باستخدام البراغي المرفقة. تأكد من المحاذاة الصحيحة مع فتحة المفتاح الحالية.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>تركيب الجزء الداخلي</h4>
+                                <p>ركّب الجزء الداخلي من القفل على الجانب الآخر من الباب، مع توصيل الأسلاك بين الجزءين الداخلي والخارجي.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>تركيب البطارية</h4>
+                                <p>أدخل بطارية الليثيوم في مكانها المخصص في الجزء الداخلي من القفل. انتظر حتى يومض الضوء الأخضر.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>إعداد التطبيق</h4>
+                                <p>قم بتنزيل تطبيق الشركة المصنعة على هاتفك، ثم اتبع التعليمات لإضافة القفل وتوصيله بشبكة Wi-Fi المنزلية.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>إضافة المستخدمين</h4>
+                                <p>أضف بصمات الإصبع ورموز PIN للمستخدمين المصرح لهم. يمكنك إضافة أو حذف المستخدمين في أي وقت عبر التطبيق.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="security" role="tabpanel">
+                        <h3>مميزات الأمان</h3>
+                        <div class="security-feature">
+                            <div class="security-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="security-content">
+                                <h4>تشفير متقدم</h4>
+                                <p>يستخدم القفل أحدث تقنيات التشفير (AES 128-bit) لحماية بياناتك ومنع الوصول غير المصرح به.</p>
+                            </div>
+                        </div>
+                        <div class="security-feature">
+                            <div class="security-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="security-content">
+                                <h4>إدارة الوصول المتقدمة</h4>
+                                <p>تحكم كامل في من يمكنه الدخول ومتى. يمكنك إنشاء رموز مؤقتة تنتهي صلاحيتها تلقائياً بعد فترة محددة.</p>
+                            </div>
+                        </div>
+                        <div class="security-feature">
+                            <div class="security-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="security-content">
+                                <h4>سجل الدخول</h4>
+                                <p>حفظ سجل كامل بجميع محاولات الدخول، مع إمكانية تصفح التاريخ مباشرة من تطبيق الهاتف.</p>
+                            </div>
+                        </div>
+                        <div class="security-feature">
+                            <div class="security-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="security-content">
+                                <h4>تنبيهات الأمان</h4>
+                                <p>استلام إشعارات فورية عند محاولات الدخول الفاشلة أو عند ترك الباب مفتوحاً لفترة طويلة.</p>
+                            </div>
+                        </div>
+                        <div class="security-feature">
+                            <div class="security-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="security-content">
+                                <h4>مفتاح احتياطي</h4>
+                                <p>يأتي مع القفل مفتاح فيزيائي كخيار احتياطي في حال نفاد البطارية أو حدوث أي مشكلة تقنية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Access Methods Section -->
+            <div class="access-methods">
+                <h3 class="mb-4">طرق الوصول المتعددة</h3>
+                <div class="access-method">
+                    <div class="access-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="access-content">
+                        <h4>تطبيق الهاتف الذكي</h4>
+                        <p>افتح وأغلق الباب من أي مكان في العالم باستخدام تطبيق الهاتف. يمكنك أيضاً مراقبة سجل الدخول وإدارة المستخدمين وإرسال إذن مؤقت للضيوف.</p>
+                    </div>
+                </div>
+                <div class="access-method">
+                    <div class="access-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <div class="access-content">
+                        <h4>بصمة الإصبع</h4>
+                        <p>طريقة سريعة وآمنة لفتح الباب، حيث تتعرف على بصمة إصبعك في أقل من ثانية. يمكنك تخزين ما يصل إلى 100 بصمة مختلفة.</p>
+                    </div>
+                </div>
+                <div class="access-method">
+                    <div class="access-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <div class="access-content">
+                        <h4>رمز PIN</h4>
+                        <p>استخدم رمز PIN سري لفتح الباب. يمكنك إنشاء رموز مختلفة لأفراد العائلة والضيوف، مع إمكانية تحديد صلاحية زمنية لكل رمز.</p>
+                    </div>
+                </div>
+                <div class="access-method">
+                    <div class="access-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="access-content">
+                        <h4>بطاقة RFID</h4>
+                        <p>استخدم بطاقة RFID مخصصة لفتح الباب بلمسة واحدة. مثالي للأطفال أو كبار السن الذين قد يجدون صعوبة في استخدام الطرق الأخرى.</p>
+                    </div>
+                </div>
+                <div class="access-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <div class="access-content">
+                    <h4>مفتاح تقليدي</h4>
+                    <p>يأتي القفل مع مفتاح فيزيائي كخيار احتياطي في حال نفاد البطارية أو حدوث أي مشكلة تقنية.</p>
+                </div>
+            </div>
+
+            <!-- Battery Info Section -->
+            <div class="battery-info">
+                <h4><i class="fas fa-battery-three-quarters"></i> معلومات البطارية</h4>
+                <p>يعمل القفل ببطارية ليثيوم أيون قابلة لإعادة الشحن، توفر ما يصل إلى 12 شهراً من الاستخدام العادي بشحنة واحدة. عند انخفاض مستوى البطارية، سيتلقى المستخدم إشعاراً عبر التطبيق، وسيومض ضوء تحذير على القفل. في حال نفاد البطارية بالكامل، لا تقلق! يمكنك استخدام منفذ الطاقة الاحتياطي لتشغيل القفل مؤقتاً أو استخدام المفتاح الفيزيائي المرفق.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-widget">
+                        <h3>سمارت هوم غزة</h3>
+                        <p>نحن نقدم أحدث حلول المنازل الذكية لتسهيل حياتك وتوفير الطاقة والأمان.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-widget">
+                        <h3>روابط سريعة</h3>
+                        <ul class="footer-links">
+                            <li><a href="new_index.html">الرئيسية</a></li>
+                            <li><a href="new_index.html#products">المنتجات</a></li>
+                            <li><a href="new_index.html#about">من نحن</a></li>
+                            <li><a href="new_index.html#contact">اتصل بنا</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-widget">
+                        <h3>تواصل معنا</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> غزة، فلسطين</li>
+                            <li><i class="fas fa-phone"></i> 097599160308</li>
+                            <li><i class="fas fa-envelope"></i> info@smarthomegaza.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 سمارت هوم غزة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src;
+
+            // Update active gallery item
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => item.classList.remove('active'));
+            event.target.closest('.gallery-item').classList.add('active');
+        }
+
+        // Quantity selector functionality
+        document.querySelectorAll('.quantity-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const input = document.querySelector('.quantity-input');
+                let value = parseInt(input.value);
+
+                if (this.textContent === '+') {
+                    value++;
+                } else {
+                    if (value > 1) value--;
+                }
+
+                input.value = value;
+            });
+        });
+    </script>
+</body>
+</html>

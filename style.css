@@ -1,0 +1,10 @@
+/* الألوان والخطوط للموقع */
+:root {
+    --bs-primary: #0ea5e9;     /* سماوي */
+    --bs-secondary: #1e293b;   /* رمادي داكن */
+    --bs-light: #f1f5f9;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+}

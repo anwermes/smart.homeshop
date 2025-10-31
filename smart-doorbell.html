@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جرس الباب الذكي مع كاميرا - سمارت هوم غزة</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-detail {
+            padding: 40px 0;
+        }
+
+        .product-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .product-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .old-price {
+            font-size: 18px;
+            color: #777;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .current-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .product-features {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-tabs {
+            margin-top: 50px;
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .nav-tabs .nav-link {
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--secondary-color);
+            background-color: transparent;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .tab-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-widget h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            right: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            color: white;
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .product-gallery {
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            border: 2px solid transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover, .gallery-item.active {
+            border-color: var(--secondary-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--light-color);
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-right: none;
+            border-left: none;
+        }
+
+        .product-specs {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-specs li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-specs li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 600;
+        }
+
+        .camera-features {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .camera-feature {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .camera-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+            font-size: 20px;
+        }
+
+        .camera-content {
+            flex-grow: 1;
+        }
+
+        .camera-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .installation-guide {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .step {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+
+        .step-content {
+            flex-grow: 1;
+        }
+
+        .step-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(248, 249, 250, 0.5);
+        }
+
+        .comparison-table .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            font-weight: 600;
+        }
+
+        .tech-specs {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .tech-specs h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .security-benefits {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .security-benefit {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(231, 76, 60, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+
+        .benefit-content {
+            flex-grow: 1;
+        }
+
+        .benefit-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .app-features {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .app-feature {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+            font-size: 20px;
+        }
+
+        .app-content {
+            flex-grow: 1;
+        }
+
+        .app-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .power-options {
+            background-color: rgba(241, 196, 15, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-right: 4px solid #f1c40f;
+        }
+
+        .power-options h4 {
+            color: #f39c12;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .power-options h4 i {
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .product-image {
+                margin-bottom: 30px;
+            }
+
+            .price-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .old-price {
+                margin-left: 0;
+                margin-bottom: 5px;
+            }
+
+            .comparison-table {
+                font-size: 14px;
+            }
+
+            .comparison-table th, .comparison-table td {
+                padding: 8px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="new_index.html">
+                <i class="fas fa-home"></i> سمارت هوم غزة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html#products">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html#contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tel:097599160308">
+                            <i class="fas fa-phone"></i> دعم فني
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="product-image">
+                        <img src="جرس الباب الذكي مع كاميرا.webp" alt="جرس الباب الذكي مع كاميرا" id="mainImage">
+                    </div>
+                    <div class="product-gallery">
+                        <div class="row mt-3">
+                            <div class="col-3">
+                                <div class="gallery-item active" onclick="changeImage('جرس الباب الذكي مع كاميرا.webp')">
+                                    <img src="جرس الباب الذكي مع كاميرا.webp" alt="جرس الباب الذكي مع كاميرا">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('جرس الباب الذكي مع كاميرا.webp')">
+                                    <img src="جرس الباب الذكي مع كاميرا.webp" alt="جرس الباب الذكي - زاوية 2">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('جرس الباب الذكي مع كاميرا.webp')">
+                                    <img src="جرس الباب الذكي مع كاميرا.webp" alt="جرس الباب الذكي - تطبيق">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('جرس الباب الذكي مع كاميرا.webp')">
+                                    <img src="جرس الباب الذكي مع كاميرا.webp" alt="جرس الباب الذكي - ليلي">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="product-info">
+                        <h1 class="product-title">جرس الباب الذكي مع كاميرا</h1>
+                        <div class="price-container">
+                            <span class="current-price">₪299.00</span>
+                        </div>
+
+                        <div class="product-description">
+                            <p>جرس باب ذكي بكاميرا مدمجة، يتيح لك رؤية الزوار والتحدث معهم عن بعد، مع إمكانية تسجيل الفيديو وتلقي إشعارات فورية على هاتفك.</p>
+                        </div>
+
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="decreaseQuantity()">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="10">
+                            <button class="quantity-btn" onclick="increaseQuantity()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+
+                        <div class="product-actions">
+                            <button class="btn btn-primary btn-lg w-100 mb-3">أضف للسلة</button>
+                            <button class="btn btn-outline-primary btn-lg w-100">اشتر الآن</button>
+                        </div>
+
+                        <div class="product-meta mt-4">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-shipping-fast ms-3 text-primary"></i>
+                                <span>توصيل سريع خلال 24-48 ساعة</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-shield-alt ms-3 text-primary"></i>
+                                <span>ضمان لمدة سنة</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-undo ms-3 text-primary"></i>
+                                <span>إرجاع خلال 7 أيام</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Features Section -->
+            <div class="product-features mt-5">
+                <h3 class="mb-4">مميزات المنتج</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>كاميرا عالية الدقة</h4>
+                                <p>كاميرا بدقة 1080p مع رؤية ليلية واضحة حتى في الظروف الإضاءة المنخفضة</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>تواصل ثنائي الاتجاه</h4>
+                                <p>التحدث مع الزوار من أي مكان عبر هاتفك الذكي</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>إشعارات فورية</h4>
+                                <p>تلقي إشعارات فورية عند ضغط الجرس أو اكتشاف الحركة</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>تخزين سحابي</h4>
+                                <p>تسجيل الفيديو وتخزينه في السحابة لمشاهدته لاحقاً</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs Section -->
+            <div class="product-tabs">
+                <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab">المواصفات الفنية</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="installation-tab" data-bs-toggle="tab" data-bs-target="#installation" type="button" role="tab">التثبيت</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button" role="tab">مميزات الأمان</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="app-tab" data-bs-toggle="tab" data-bs-target="#app" type="button" role="tab">التطبيق</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="productTabsContent">
+                    <div class="tab-pane fade show active" id="specs" role="tabpanel">
+                        <h3 class="mb-4">المواصفات الفنية</h3>
+                        <ul class="product-specs">
+                            <li>
+                                <span class="spec-label">دقة الكاميرا</span>
+                                <span>1080p HD</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">زوايا الرؤية</span>
+                                <span>160 درجة</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الرؤية الليلية</span>
+                                <span>حتى 10 أمتار</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الاتصال</span>
+                                <span>Wi-Fi 2.4GHz</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">مصدر الطاقة</span>
+                                <span>بطارية قابلة لإعادة الشحن</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">عمر البطارية</span>
+                                <span>حتى 6 أشهر</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">مقاومة الطقس</span>
+                                <span>IP65</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الأبعاد</span>
+                                <span>12.8 × 6.2 × 2.9 سم</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الوزن</span>
+                                <span>195 جرام</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-pane fade" id="installation" role="tabpanel">
+                        <h3 class="mb-4">دليل التثبيت</h3>
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>تحميل التطبيق</h4>
+                                <p>قم بتحميل تطبيق جرس الباب الذكي من متجر التطبيقات على هاتفك (iOS أو Android).</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>تثبيت الجرس</h4>
+                                <p>استخدم القوالب المرفقة لتحديد مكان التثبيت على الحائط أو باب المدخل.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>توصيل الجرس</h4>
+                                <p>قم بتوصيل جرس الباب بالشاحن وشحنه بالكامل قبل التثبيت النهائي.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>الاتصال بالتطبيق</h4>
+                                <p>افتح التطبيق واتبع التعليمات لإضافة الجرس وتوصيله بشبكة Wi-Fi المنزلية.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>الإعدادات الأولية</h4>
+                                <p>قم بإعدادات التنبيهات ومناطق اكتشاف الحركة والإعدادات الأخرى حسب تفضيلاتك.</p>
+                            </div>
+                        </div>
+                        <div class="power-options">
+                            <h4><i class="fas fa-battery-full"></i> خيارات الطاقة</h4>
+                            <p>يعمل الجرس بالبطارية القابلة لإعادة الشحن التي تدوم حتى 6 أشهر مع الاستخدام العادي. يمكن تركيب جرس شحن لاسلكي لسهولة الشحن دون إزالة الجرس من مكانه.</p>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="security" role="tabpanel">
+                        <h3 class="mb-4">مميزات الأمان</h3>
+                        <div class="security-benefits">
+                            <div class="security-benefit">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div class="benefit-content">
+                                    <h4>الخصوصية المحسنة</h4>
+                                    <p>إمكانية إيقاف الكاميرا والميكروفون مؤقتاً للحفاظ على خصوصيتك.</p>
+                                </div>
+                            </div>
+                            <div class="security-benefit">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="benefit-content">
+                                    <h4>تشفير البيانات</h4>
+                                    <p>جميع الاتصالات والبيانات المشفرة من طرف إلى طرف لحماية خصوصيتك.</p>
+                                </div>
+                            </div>
+                            <div class="security-benefit">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-running"></i>
+                                </div>
+                                <div class="benefit-content">
+                                    <h4>كشف الحركة الذكي</h4>
+                                    <p>تقنية كشف الحركة المتقدمة التي تميز بين الأشخاص والحيوانات الأليفة والمركبات.</p>
+                                </div>
+                            </div>
+                            <div class="security-benefit">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-history"></i>
+                                </div>
+                                <div class="benefit-content">
+                                    <h4>سجل الأحداث</h4>
+                                    <p>حفظ سجل كامل بجميع الأحداث والتنبيهات لمشاهدتها لاحقاً.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="app" role="tabpanel">
+                        <h3 class="mb-4">مميزات التطبيق</h3>
+                        <div class="app-features">
+                            <div class="app-feature">
+                                <div class="app-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="app-content">
+                                    <h4>سهولة الاستخدام</h4>
+                                    <p>واجهة تطبيق بسيطة وسهلة الاستخدام مع إمكانية التحكم الكامل في الجرس.</p>
+                                </div>
+                            </div>
+                            <div class="app-feature">
+                                <div class="app-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="app-content">
+                                    <h4>مشاركة الوصول</h4>
+                                    <p>إمكانية مشاركة الوصول مع أفراد العائلة والسماح لهم باستخدام الجرس.</p>
+                                </div>
+                            </div>
+                            <div class="app-feature">
+                                <div class="app-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="app-content">
+                                    <h4>وضع عدم الإزعاج</h4>
+                                    <p>إمكانية تفعيل وضع عدم الإزعاج في أوقات محددة.</p>
+                                </div>
+                            </div>
+                            <div class="app-feature">
+                                <div class="app-icon">
+                                    <i class="fas fa-microphone-slash"></i>
+                                </div>
+                                <div class="app-content">
+                                    <h4>التحكم في الصوت</h4>
+                                    <p>إمكانية ضبط مستوى صوت الجرس والإشعارات.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table Section -->
+            <div class="comparison-section mt-5">
+                <h3 class="mb-4">مقارنة بين أجراس الباب الذكية</h3>
+                <div class="table-responsive">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>الميزة</th>
+                                <th>جرس الباب الذكي مع كاميرا</th>
+                                <th>جرس باب عادي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>الكاميرا</td>
+                                <td class="highlight">1080p HD مع رؤية ليلية</td>
+                                <td>غير متوفر</td>
+                            </tr>
+                            <tr>
+                                <td>التواصل ثنائي الاتجاه</td>
+                                <td class="highlight">متوفر</td>
+                                <td>غير متوفر</td>
+                            </tr>
+                            <tr>
+                                <td>الإشعارات على الهاتف</td>
+                                <td class="highlight">متوفر</td>
+                                <td>غير متوفر</td>
+                            </tr>
+                            <tr>
+                                <td>تسجيل الفيديو</td>
+                                <td class="highlight">متوفر</td>
+                                <td>غير متوفر</td>
+                            </tr>
+                            <tr>
+                                <td>كشف الحركة</td>
+                                <td class="highlight">متوفر</td>
+                                <td>غير متوفر</td>
+                            </tr>
+                            <tr>
+                                <td>التحكم عن بعد</td>
+                                <td class="highlight">متوفر</td>
+                                <td>غير متوفر</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-5">
+                    <div class="footer-widget">
+                        <h3>سمارت هوم غزة</h3>
+                        <p>نوفر لك أحدث حلول المنازل الذكية بأسعار تنافسية وجودة عالية لتحويل منزلك إلى منزل ذكي متكامل.</p>
+                        <div class="social-links mt-3">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5">
+                    <div class="footer-widget">
+                        <h3>روابط سريعة</h3>
+                        <ul class="footer-links">
+                            <li><a href="new_index.html">الرئيسية</a></li>
+                            <li><a href="new_index.html#products">المنتجات</a></li>
+                            <li><a href="new_index.html#about">من نحن</a></li>
+                            <li><a href="new_index.html#contact">اتصل بنا</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5">
+                    <div class="footer-widget">
+                        <h3>الفئات</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">أجهزة أليكسا</a></li>
+                            <li><a href="#">حساسات ذكية</a></li>
+                            <li><a href="#">أقفال ذكية</a></li>
+                            <li><a href="#">إضاءة ذكية</a></li>
+                            <li><a href="#">ريموتات ذكية</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5">
+                    <div class="footer-widget">
+                        <h3>تواصل معنا</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt ms-2"></i> غزة، فلسطين</li>
+                            <li><i class="fas fa-phone ms-2"></i> 097599160308</li>
+                            <li><i class="fas fa-envelope ms-2"></i> info@smarthomegaza.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة © 2023 سمارت هوم غزة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function changeImage(imageSrc) {
+            document.getElementById('mainImage').src = imageSrc;
+
+            // Update active gallery item
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            const currentValue = parseInt(quantityInput.value);
+            const maxValue = parseInt(quantityInput.getAttribute('max'));
+
+            if (currentValue < maxValue) {
+                quantityInput.value = currentValue + 1;
+            }
+        }
+
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            const currentValue = parseInt(quantityInput.value);
+            const minValue = parseInt(quantityInput.getAttribute('min'));
+
+            if (currentValue > minValue) {
+                quantityInput.value = currentValue - 1;
+            }
+        }
+    </script>
+</body>
+</html>

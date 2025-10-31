@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمازون أليكسا إيكو شو 8 الجيل الثاني - سمارت هوم غزة</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-detail {
+            padding: 40px 0;
+        }
+
+        .product-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .product-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .old-price {
+            font-size: 18px;
+            color: #777;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .current-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .product-features {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-tabs {
+            margin-top: 50px;
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .nav-tabs .nav-link {
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--secondary-color);
+            background-color: transparent;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .tab-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-widget h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            right: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            color: white;
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .product-gallery {
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            border: 2px solid transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover, .gallery-item.active {
+            border-color: var(--secondary-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--light-color);
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-right: none;
+            border-left: none;
+        }
+
+        .product-specs {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-specs li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-specs li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 600;
+        }
+
+        .tech-specs {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .tech-specs h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .alexa-features {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .alexa-feature {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .alexa-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+            font-size: 20px;
+        }
+
+        .alexa-content {
+            flex-grow: 1;
+        }
+
+        .alexa-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(248, 249, 250, 0.5);
+        }
+
+        .comparison-table .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .product-image {
+                margin-bottom: 30px;
+            }
+
+            .price-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .old-price {
+                margin-left: 0;
+                margin-bottom: 5px;
+            }
+
+            .comparison-table {
+                font-size: 14px;
+            }
+
+            .comparison-table th, .comparison-table td {
+                padding: 8px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="new_index.html">
+                <i class="fas fa-home"></i> سمارت هوم غزة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html#products">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html#contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tel:097599160308">
+                            <i class="fas fa-phone"></i> دعم فني
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="product-image">
+                        <img src="امازون ٨.jpeg" alt="أمازون أليكسا إيكو شو 8 الجيل الثاني" id="mainImage">
+                    </div>
+                    <div class="product-gallery">
+                        <div class="row mt-3">
+                            <div class="col-3">
+                                <div class="gallery-item active" onclick="changeImage('امازون ٨.jpeg')">
+                                    <img src="امازون ٨.jpeg" alt="أمازون أليكسا إيكو شو 8">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('امازون ٨.jpeg')">
+                                    <img src="امازون ٨.jpeg" alt="أمازون أليكسا إيكو شو 8 - زاوية 2">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('امازون ٨.jpeg')">
+                                    <img src="امازون ٨.jpeg" alt="أمازون أليكسا إيكو شو 8 - زاوية 3">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('امازون ٨.jpeg')">
+                                    <img src="امازون ٨.jpeg" alt="أمازون أليكسا إيكو شو 8 - زاوية 4">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h1 class="mb-4">أمازون أليكسا إيكو شو 8 الجيل الثاني</h1>
+                    <div class="product-subtitle mb-3">Amazon Echo Show 8 2nd Gen HD and 13 MP camera</div>
+                    <div class="price-container">
+                        <span class="current-price">₪600.00</span>
+                    </div>
+                    <div class="product-description mt-4">
+                        <p>شاشة ذكية عالية الجودة مع مساعد أليكسا الصوتي، مثالية لمكالمات الفيديو والتحكم في الأجهزة المنزلية الذكية. تتميز بكاميرا بدقة 13 ميجابكسل وشاشة HD عالية الوضوح.</p>
+                    </div>
+
+                    <div class="quantity-selector mb-4">
+                        <div class="quantity-btn" onclick="decreaseQuantity()">-</div>
+                        <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="10">
+                        <div class="quantity-btn" onclick="increaseQuantity()">+</div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg w-100 mb-3">أضف للسلة</button>
+                    <button class="btn btn-outline-primary btn-lg w-100">اشتر الآن</button>
+
+                    <div class="product-features mt-4">
+                        <h3>المميزات الرئيسية</h3>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-tv"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h5>شاشة HD عالية الوضوح</h5>
+                                <p>شاشة بحجم 8 بوصة بدقة HD تضمن عرض واضح ومشرق للمحتوى المرئي.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h5>كاميرا بدقة 13 ميجابكسل</h5>
+                                <p>كاميرا عالية الدقة لمكالمات الفيديو الواضحة والتقاط صور عالية الجودة.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h5>ميكروفونات متعددة</h5>
+                                <p>ميكروفونات متعددة الاتجاهات مع تقنية إلغاء الضوضاء لاستماع دقيق للأوامر الصوتية.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h5>التحكم في المنزل الذكي</h5>
+                                <p>تحكم كامل في جميع الأجهزة المنزلية الذكية المتوافقة مع أليكسا.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">الوصف</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab">المواصفات</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="alexa-tab" data-bs-toggle="tab" data-bs-target="#alexa" type="button" role="tab">مميزات أليكسا</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="comparison-tab" data-bs-toggle="tab" data-bs-target="#comparison" type="button" role="tab">مقارنة</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="productTabsContent">
+                    <div class="tab-pane fade show active" id="description" role="tabpanel">
+                        <h3>وصف المنتج</h3>
+                        <p>أمازون إيكو شو 8 من الجيل الثاني هو جهاز ذكي يجمع بين الشاشة والمساعد الصوتي أليكسا، مصمم ليعزز تجربتك في التحكم في المنزل الذكي ومشاهدة المحتوى الترفيهي وإجراء مكالمات الفيديو.</p>
+
+                        <p>يتميز الجهاز بشاشة HD بحجم 8 بوصة تضمن عرض واضح للصور والفيديوهات، مع كاميرا بدقة 13 ميجابكسل تدعم مكالمات الفيديو عالية الجودة، ومجموعة من الميكروفونات المتقدمة التي تسمح لأليكسا بسماعك بوضوح حتى في وجود موسيقى أو ضوضاء في الخلفية.</p>
+
+                        <p>يمكنك استخدام إيكو شو 8 لمشاهدة مقاطع الفيديو من يوتيوب ونتفليكس، والاستماع إلى الموسيقى من أمازون ميوزك وسبوتيفاي، وعرض الصور من ألبوماتك، والتحكم في الأجهزة المنزلية الذكية المتوافقة مع أليكسا، وإجراء مكالمات الفيديو مع الأصدقاء والعائلة، وعرض التقويمات وقوائم المهام، والحصول على تحديثات الطقس والأخبار، وغير ذلك الكثير.</p>
+
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/your-video-id" title="Amazon Echo Show 8 - Product Video"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="specs" role="tabpanel">
+                        <h3>المواصفات الفنية</h3>
+                        <ul class="product-specs">
+                            <li>
+                                <span class="spec-label">الشاشة</span>
+                                <span>8 بوصات، دقة HD (1280 x 800)</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الكاميرا</span>
+                                <span>13 ميجابكسل مع زاوية رؤية واسعة</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الميكروفونات</span>
+                                <span>ميكروفونات متعددة الاتجاهات مع تقنية إلغاء الضوضاء</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">السماعات</span>
+                                <span>مكبر صوت 2.0 بوصة مع باس عكسي</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الاتصال</span>
+                                <span>Wi-Fi 802.11 a/b/g/n/ac (2.4 و 5 GHz)، بلوتوث 5.0</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الأبعاد</span>
+                                <span>200 × 136 × 99 ملم</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الوزن</span>
+                                <span>1037 جرام</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">معالج</span>
+                                <span>معالج MediaTek MT8163</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الذاكرة</span>
+                                <span>ذاكرة وصول عشوائي 1.5 جيجابايت، تخزين 16 جيجابايت</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">المدخلات</span>
+                                <span>منفذ USB-C، منفذ طاقة</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-pane fade" id="alexa" role="tabpanel">
+                        <h3>مميزات أليكسا</h3>
+                        <div class="alexa-features">
+                            <div class="alexa-feature">
+                                <div class="alexa-icon">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                                <div class="alexa-content">
+                                    <h4>التحكم في الموسيقى</h4>
+                                    <p>اطلب من أليكسا تشغيل الموسيقى من أمازون ميوزك وسبوتيفي وغيرها من خدمات البث الموسيقي.</p>
+                                </div>
+                            </div>
+                            <div class="alexa-feature">
+                                <div class="alexa-icon">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <div class="alexa-content">
+                                    <h4>مكالمات الفيديو</h4>
+                                    <p>تواصل مع الأصدقاء والعائلة عبر مكالمات الفيديو باستخدام تطبيق Alexa أو أجهزة إيكو الأخرى.</p>
+                                </div>
+                            </div>
+                            <div class="alexa-feature">
+                                <div class="alexa-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="alexa-content">
+                                    <h4>التحكم في المنزل الذكي</h4>
+                                    <p>تحكم في الأضواء والأقفال والثرموستات والأجهزة المنزلية الذكية الأخرى المتوافقة مع أليكسا.</p>
+                                </div>
+                            </div>
+                            <div class="alexa-feature">
+                                <div class="alexa-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="alexa-content">
+                                    <h4>تنظيم يومك</h4>
+                                    <p>اعرض تقويمك، وقوائم المهام، والمواعيد، واطلب من أليكسا تذكيرك بمهامك الهامة.</p>
+                                </div>
+                            </div>
+                            <div class="alexa-feature">
+                                <div class="alexa-icon">
+                                    <i class="fas fa-cloud-sun"></i>
+                                </div>
+                                <div class="alexa-content">
+                                    <h4>معلومات الطقس والأخبار</h4>
+                                    <p>احصل على تحديثات الطقس الحالية وتوقعاته، بالإضافة إلى آخر الأخبار من مصادر موثوقة.</p>
+                                </div>
+                            </div>
+                            <div class="alexa-feature">
+                                <div class="alexa-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <div class="alexa-content">
+                                    <h4>الوصفات والطبخ</h4>
+                                    <p>اعرض خطوات الوصفات خطوة بخطوة أثناء الطبخ، واطلب من أليكسا تحويل المقادير أو ضبط مؤقتات الطهي.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="comparison" role="tabpanel">
+                        <h3>مقارنة بين أجهزة إيكو شو</h3>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>الميزة</th>
+                                    <th>إيكو شو 5</th>
+                                    <th class="highlight">إيكو شو 8</th>
+                                    <th>إيكو شو 10</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>حجم الشاشة</td>
+                                    <td>5.5 بوصة</td>
+                                    <td class="highlight">8 بوصة</td>
+                                    <td>10.1 بوصة</td>
+                                </tr>
+                                <tr>
+                                    <td>دقة الشاشة</td>
+                                    <td>960 x 480</td>
+                                    <td class="highlight">1280 x 800 (HD)</td>
+                                    <td>1280 x 800 (HD)</td>
+                                </tr>
+                                <tr>
+                                    <td>دقة الكاميرا</td>
+                                    <td>2 ميجابكسل</td>
+                                    <td class="highlight">13 ميجابكسل</td>
+                                    <td>13 ميجابكسل</td>
+                                </tr>
+                                <tr>
+                                    <td>السماعات</td>
+                                    <td>1.7 بوصة</td>
+                                    <td class="highlight">2.0 بوصة مع باس عكسي</td>
+                                    <td>2.0 بوصة مع باس عكسي</td>
+                                </tr>
+                                <tr>
+                                    <td>السعر</td>
+                                    <td>₪400</td>
+                                    <td class="highlight">₪600</td>
+                                    <td>₪800</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="footer-widget">
+                        <h3>سمارت هوم غزة</h3>
+                        <p>متجر متخصص في بيع أحدث منتجات المنزل الذكي وأجهزة الأتمتة المنزلية في غزة.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-widget">
+                        <h3>روابط سريعة</h3>
+                        <ul class="footer-links">
+                            <li><a href="new_index.html">الرئيسية</a></li>
+                            <li><a href="new_index.html#products">المنتجات</a></li>
+                            <li><a href="new_index.html#contact">اتصل بنا</a></li>
+                            <li><a href="#">سياسة الخصوصية</a></li>
+                            <li><a href="#">شروط الاستخدام</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-widget">
+                        <h3>تواصل معنا</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> غزة، فلسطين</li>
+                            <li><i class="fas fa-phone"></i> 097599160308</li>
+                            <li><i class="fas fa-envelope"></i> info@smarthomegaza.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 سمارت هوم غزة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function changeImage(imageSrc) {
+            document.getElementById('mainImage').src = imageSrc;
+
+            // Update active state
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Add active class to clicked item
+            event.target.closest('.gallery-item').classList.add('active');
+        }
+
+        function increaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            const currentValue = parseInt(quantityInput.value);
+            if (currentValue < 10) {
+                quantityInput.value = currentValue + 1;
+            }
+        }
+
+        function decreaseQuantity() {
+            const quantityInput = document.getElementById('quantity');
+            const currentValue = parseInt(quantityInput.value);
+            if (currentValue > 1) {
+                quantityInput.value = currentValue - 1;
+            }
+        }
+    </script>
+</body>
+</html>

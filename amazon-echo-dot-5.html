@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Echo Dot الجيل الخامس - سمارت هوم غزة</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-detail {
+            padding: 40px 0;
+        }
+
+        .product-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .product-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .old-price {
+            font-size: 18px;
+            color: #777;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        .current-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .product-features {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-tabs {
+            margin-top: 50px;
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .nav-tabs .nav-link {
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--secondary-color);
+            background-color: transparent;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .tab-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-widget h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            right: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            color: white;
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+
+        .product-gallery {
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            border: 2px solid transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover, .gallery-item.active {
+            border-color: var(--secondary-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--light-color);
+        }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-right: none;
+            border-left: none;
+        }
+
+        .product-specs {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-specs li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-specs li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 600;
+        }
+
+        .alexa-features {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .alexa-feature {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .alexa-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            color: var(--secondary-color);
+            font-size: 20px;
+        }
+
+        .alexa-content {
+            flex-grow: 1;
+        }
+
+        .alexa-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .smart-home-uses {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .smart-home-use {
+            display: flex;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+
+        .use-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+
+        .use-content {
+            flex-grow: 1;
+        }
+
+        .use-content h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(248, 249, 250, 0.5);
+        }
+
+        .comparison-table .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            font-weight: 600;
+        }
+
+        .tech-specs {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .tech-specs h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .product-image {
+                margin-bottom: 30px;
+            }
+
+            .price-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .old-price {
+                margin-left: 0;
+                margin-bottom: 5px;
+            }
+
+            .comparison-table {
+                font-size: 14px;
+            }
+
+            .comparison-table th, .comparison-table td {
+                padding: 8px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="new_index.html">
+                <i class="fas fa-home"></i> سمارت هوم غزة
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html#products">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="new_index.html#contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tel:097599160308">
+                            <i class="fas fa-phone"></i> دعم فني
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="product-image">
+                        <img src="echo dot 5.jpg" alt="Amazon Echo Dot الجيل الخامس" id="mainImage">
+                    </div>
+                    <div class="product-gallery">
+                        <div class="row mt-3">
+                            <div class="col-3">
+                                <div class="gallery-item active" onclick="changeImage('echo dot 5.jpg')">
+                                    <img src="echo dot 5.jpg" alt="Amazon Echo Dot الجيل الخامس">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('echo dot 5.jpg')">
+                                    <img src="echo dot 5.jpg" alt="Amazon Echo Dot الجيل الخامس - زاوية 2">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('echo dot 5.jpg')">
+                                    <img src="echo dot 5.jpg" alt="Amazon Echo Dot الجيل الخامس - زاوية 3">
+                                </div>
+                            </div>
+                            <div class="col-3">
+                                <div class="gallery-item" onclick="changeImage('echo dot 5.jpg')">
+                                    <img src="echo dot 5.jpg" alt="Amazon Echo Dot الجيل الخامس - زاوية 4">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h1 class="mb-4">Amazon Echo Dot الجيل الخامس</h1>
+                    <p class="lead">مساعد اليكسا الصوتي الجيل الخامس من أمازون</p>
+
+                    <div class="price-container">
+                        <span class="current-price">₪299.00</span>
+                    </div>
+
+                    <div class="product-features">
+                        <h3>أبرز المميزات</h3>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>مساعد صوتي ذكي</h4>
+                                <p>مجهز بأليكسا، المساعد الصوتي الذكي من أمازون الذي يطور باستمرار ويضيف مهارات جديدة</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>جودة صوت استثنائية</h4>
+                                <p>جودة صوت أفضل وأكثر ثراء وأعلى دقة بصوت ستيريو جديد</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>تحكم في منزلك الذكي</h4>
+                                <p>يتحكم في الأجهزة المنزلية الذكية المتوافقة باستخدام الأوامر الصوتية</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-shopping-cart ms-2"></i>
+                            أضف للسلة
+                        </button>
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-heart ms-2"></i>
+                            أضف للمفضلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab" aria-controls="description" aria-selected="true">الوصف</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab" aria-controls="specs" aria-selected="false">المواصفات</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="alexa-tab" data-bs-toggle="tab" data-bs-target="#alexa" type="button" role="tab" aria-controls="alexa" aria-selected="false">ما هي أليكسا؟</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="productTabsContent">
+                    <div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="description-tab">
+                        <h3>وصف المنتج</h3>
+                        <p>مساعد اليكسا الصوتي الجيل الخامس من أمازون بتصميم كروي جديد وعصري وأنيق. يتميز بجودة صوت أفضل وأكثر ثراء وأعلى دقة بصوت ستيريو جديد.</p>
+                        <p>يمكنك من التحكم الصوتي في الموسيقى من Amazon Music و Apple Music و Spotify و Sirius XM وغيرها. يمكنك الطلب من أليكسا الموسيقى والإجابة على الأسئلة وقراءة الأخبار والتحقق من حالة الطقس وضبط الإنذارات والتحكم في الأجهزة المنزلية الذكية المتوافقة وغير ذلك الكثير.</p>
+                        <p>مع وجود عشرات الآلاف من المهارات، التي تجعل أليكسا دائمًا أكثر ذكاءً.</p>
+                    </div>
+                    <div class="tab-pane fade" id="specs" role="tabpanel" aria-labelledby="specs-tab">
+                        <h3>المواصفات الفنية</h3>
+                        <ul class="product-specs">
+                            <li>
+                                <span class="spec-label">الجيل</span>
+                                <span>الجيل الخامس</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">التصميم</span>
+                                <span>كروي جديد</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">جودة الصوت</span>
+                                <span>ستيريو</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الاتصال</span>
+                                <span>Wi-Fi وبلوتوث</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">المساعد الصوتي</span>
+                                <span>Alexa</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الأبعاد</span>
+                                <span>100 × 100 × 89 مم</span>
+                            </li>
+                            <li>
+                                <span class="spec-label">الوزن</span>
+                                <span>304 جرام</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-pane fade" id="alexa" role="tabpanel" aria-labelledby="alexa-tab">
+                        <h3>ما هي أليكسا؟</h3>
+                        <p>أليكسا هي عبارة عن جهاز صوتي بيقدر يتحكم في البيت بتاعك زي:</p>
+
+                        <div class="smart-home-uses">
+                            <div class="smart-home-use">
+                                <div class="use-number">1</div>
+                                <div class="use-content">
+                                    <h4>التحكم في الإضاءة</h4>
+                                    <p>تقدر تتحكم في الإضاءة بالفتح والغلق او بتغير لونها</p>
+                                </div>
+                            </div>
+                            <div class="smart-home-use">
+                                <div class="use-number">2</div>
+                                <div class="use-content">
+                                    <h4>التحكم في الأجهزة الكهربائية</h4>
+                                    <p>بتتحكم في الأجهزة بتعتك زي (التكييف او المروحة او التلفزيون) واي جهاز كهربائي</p>
+                                </div>
+                            </div>
+                            <div class="smart-home-use">
+                                <div class="use-number">3</div>
+                                <div class="use-content">
+                                    <h4>تنفيذ الأوامر المتعددة</h4>
+                                    <p>ممكن تنفذ مجموعة من الأوامر بكلمة واحدة زي انك تقولها الجو حر (فتفتحلك التكييف والمروحة وتقفلك الستارة وتشغلك التلفزيون)</p>
+                                </div>
+                            </div>
+                            <div class="smart-home-use">
+                                <div class="use-number">4</div>
+                                <div class="use-content">
+                                    <h4>تشغيل الموسيقى</h4>
+                                    <p>بتقدر تشغل عليها الأغاني اللي بتحبها بانك تقول اسم الأغنية بس</p>
+                                </div>
+                            </div>
+                            <div class="smart-home-use">
+                                <div class="use-number">5</div>
+                                <div class="use-content">
+                                    <h4>الإجابة على الأسئلة</h4>
+                                    <p>ممكن تسألها أي سؤال يجي في دماغك وهي هتجوبك</p>
+                                </div>
+                            </div>
+                            <div class="smart-home-use">
+                                <div class="use-number">6</div>
+                                <div class="use-content">
+                                    <h4>المواعيد والتذكيرات</h4>
+                                    <p>لو عندك معاد وخايف تنساه تقدر تطلب منها انها تفكرك وتبعتلك كمان رسالة على الموبيل عشان متنساش معادك</p>
+                                </div>
+                            </div>
+                            <div class="smart-home-use">
+                                <div class="use-number">7</div>
+                                <div class="use-content">
+                                    <h4>الاتصالات</h4>
+                                    <p>تقدر تتصل على جوالك من خلال خاصية drop in وممكن كمان تتكلم صوت وصورة مع أي شخص من خلال skype</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alexa Features Section -->
+            <div class="alexa-features">
+                <h3>مميزات أليكسا</h3>
+                <div class="alexa-feature">
+                    <div class="alexa-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="alexa-content">
+                        <h4>التحكم في الموسيقى</h4>
+                        <p>يمكنك من التحكم الصوتي في الموسيقى من Amazon Music و Apple Music و Spotify و Sirius XM وغيرها</p>
+                    </div>
+                </div>
+                <div class="alexa-feature">
+                    <div class="alexa-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="alexa-content">
+                        <h4>الإجابة على الأسئلة</h4>
+                        <p>يمكنك الطلب من أليكسا الإجابة على الأسئلة وقراءة الأخبار والتحقق من حالة الطقس</p>
+                    </div>
+                </div>
+                <div class="alexa-feature">
+                    <div class="alexa-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="alexa-content">
+                        <h4>ضبط المنبهات والمؤقتات</h4>
+                        <p>يمكنك ضبط الإنذارات والتحكم في الأجهزة المنزلية الذكية المتوافقة</p>
+                    </div>
+                </div>
+                <div class="alexa-feature">
+                    <div class="alexa-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="alexa-content">
+                        <h4>آلاف المهارات</h4>
+                        <p>مع وجود عشرات الآلاف من المهارات، التي تجعل أليكسا دائمًا أكثر ذكاءً</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="tech-specs">
+                <h3>مقارنة بين أجيال Echo Dot</h3>
+                <div class="table-responsive">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>الميزة</th>
+                                <th>Echo Dot الجيل الخامس</th>
+                                <th>Echo Dot الجيل الرابع</th>
+                                <th>Echo Dot الجيل الثالث</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>التصميم</td>
+                                <td class="highlight">كروي جديد</td>
+                                <td>كروي</td>
+                                <td>كروي</td>
+                            </tr>
+                            <tr>
+                                <td>جودة الصوت</td>
+                                <td class="highlight">ستيريو</td>
+                                <td>أحادي</td>
+                                <td>أحادي</td>
+                            </tr>
+                            <tr>
+                                <td>قوة الصوت</td>
+                                <td class="highlight">أعلى</td>
+                                <td>متوسط</td>
+                                <td>منخفض</td>
+                            </tr>
+                            <tr>
+                                <td>ميكروفون</td>
+                                <td class="highlight">متحسن</td>
+                                <td>جيد</td>
+                                <td>جيد</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-widget">
+                        <h3>سمارت هوم غزة</h3>
+                        <p>نقدم أحدث المنتجات الذكية لجعل حياتك أسهل وأكثر راحة</p>
+                        <div class="social-links mt-3">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-widget">
+                        <h3>روابط سريعة</h3>
+                        <ul class="footer-links">
+                            <li><a href="new_index.html">الرئيسية</a></li>
+                            <li><a href="new_index.html#products">المنتجات</a></li>
+                            <li><a href="new_index.html#contact">اتصل بنا</a></li>
+                            <li><a href="tel:097599160308">دعم فني</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-widget">
+                        <h3>تواصل معنا</h3>
+                        <p><i class="fas fa-map-marker-alt ms-2"></i> غزة، فلسطين</p>
+                        <p><i class="fas fa-phone ms-2"></i> 097599160308</p>
+                        <p><i class="fas fa-envelope ms-2"></i> info@smarthomegaza.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 سمارت هوم غزة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function changeImage(imageSrc) {
+            document.getElementById('mainImage').src = imageSrc;
+
+            // Update active gallery item
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.querySelector('img').src.includes(imageSrc.split('/').pop())) {
+                    item.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

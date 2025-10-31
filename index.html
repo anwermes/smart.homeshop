@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر البيت الذكي - منتجات ذكية لمنزل أذكى</title>
+
+  <!-- SEO -->
+  <meta name="description" content="متجر البيت الذكي — أجهزة أليكسا، حساسات الأبواب، الريموتات الذكية من LG وSamsung. شحن سريع داخل فلسطين.">
+  <meta name="keywords" content="منزل ذكي, أليكسا, أجهزة ذكية, غزة, حساسات, ريموت LG, ريموت سامسونج, سمارت هوم">
+  <link rel="canonical" href="https://anwermes.github.io/smarthomeshop/">
+
+  <!-- Bootstrap + Icons + Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="new_style.css">
+
+  <style>
+    /* تخصيص إضافي */
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .hero-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--bs-primary) 0%, #4c1d95 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('الأتمتة-المنزلية-والحياة-الذكية.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.2;
+      z-index: -1;
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 80px;
+      height: 4px;
+      background-color: var(--bs-primary);
+    }
+
+    .product-card {
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+    }
+
+    .product-card .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .price {
+      color: var(--bs-accent);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .feature-card {
+      padding: 2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+    }
+
+    .feature-icon {
+      margin-bottom: 1.5rem;
+      color: var(--bs-primary);
+    }
+
+    .btn-primary {
+      background-color: var(--bs-primary);
+      border-color: var(--bs-primary);
+      padding: 8px 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #6d28d9;
+      border-color: #6d28d9;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background-color: var(--bs-secondary);
+      color: white;
+      padding: 40px 0 20px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--bs-primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background-color: #6d28d9;
+      transform: translateY(-5px);
+    }
+
+    .support-button {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 60px;
+      height: 60px;
+      background-color: var(--bs-accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+      font-size: 1.5rem;
+    }
+
+    .support-button:hover {
+      background-color: #d97706;
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-section {
+      padding: 60px 0;
+    }
+
+    .features-section {
+      padding: 60px 0;
+      background-color: var(--bs-light);
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 10px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--bs-accent) !important;
+    }
+
+    .navbar {
+      background-color: var(--bs-secondary);
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-home"></i> متجر البيت الذكي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#" id="cart-link">
+                            <i class="fas fa-shopping-cart"></i> السلة
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tel:097599160308">
+                            <i class="fas fa-phone"></i> دعم فني
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <header id="home" class="hero-section">
+        <div class="container text-center text-white">
+            <h1 class="display-4 fw-bold mb-4">مرحباً بك في عالم البيت الذكي</h1>
+            <p class="lead mb-4">اكتشف أحدث المنتجات الذكية لجعل حياتك أسهل وأكثر راحة</p>
+            <div class="mt-4">
+                <a href="#products" class="btn btn-light btn-lg mx-2">تسوق الآن</a>
+                <a href="tel:097599160308" class="btn btn-warning btn-lg mx-2">
+                    <i class="fas fa-phone"></i> دعم فني
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Slider Section -->
+    <section class="product-slider-section py-4 bg-light">
+        <div class="container">
+            <h3 class="text-center mb-4">أحدث المنتجات</h3>
+            <div id="productCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card product-slider-card h-100">
+                                    <img src="echo dot 5.jpg" class="card-img-top" alt="Amazon Echo Dot 5th Generation">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">Amazon Echo Dot الجيل الخامس</h5>
+                                        <div class="price">₪299.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card product-slider-card h-100">
+                                    <img src="امازون ٨.jpeg" class="card-img-top" alt="Amazon Echo Show 8">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">أمازون أليكسا إيكو شو 8</h5>
+                                        <div class="price">₪600.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card product-slider-card h-100">
+                                    <img src="echo studio1.jpg" class="card-img-top" alt="Amazon Echo Studio">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">Amazon Echo Studio</h5>
+                                        <div class="price">₪999.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card product-slider-card h-100">
+                                    <img src="ريموت LG القياسي الذكي.jpeg" class="card-img-top" alt="LG Standard Remote">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">ريموت LG القياسي الذكي</h5>
+                                        <div class="price">99 شيكل</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card product-slider-card h-100">
+                                    <img src="ريموت Samsung Smart Remote.jpeg" class="card-img-top" alt="Samsung Remote">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">ريموت سامسونج الذكي</h5>
+                                        <div class="price">120 شيكل</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card product-slider-card h-100">
+                                    <img src="smart door sensor.jpg" class="card-img-top" alt="Door Sensor">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">حساس الباب الذكي</h5>
+                                        <div class="price">80 شيكل</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card product-slider-card h-100">
+                                    <img src="جرس الباب الذكي مع كاميرا.webp" class="card-img-top" alt="Motion Sensor">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">جرس الباب الذكي</h5>
+                                        <div class="price">150 شيكل</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card product-slider-card h-100">
+                                    <img src="سمارت ار.jpeg" class="card-img-top" alt="Security Camera">
+                                    <div class="card-body text-center">
+                                        <h5 class="card-title">ريموت IR سمارت</h5>
+                                        <div class="price">80 شيكل</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <main id="products" class="container my-5">
+        <!-- Alexa Section -->
+        <section id="alexa" class="product-section">
+            <h2 class="section-title">أجهزة أمازون أليكسا</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="amazon-echo-dot-5.html" class="product-link">
+                            <img src="echo dot 5.jpg" class="card-img-top" alt="Amazon Echo Dot 5th Generation">
+                            <div class="card-body">
+                                <h5 class="card-title">Amazon Echo Dot الجيل الخامس</h5>
+                                <p class="card-text">مساعد اليكسا الصوتي الجيل الخامس من أمازون بتصميم كروي جديد وجودة صوت ستيريو</p>
+                                <div class="price-container">
+                                    <span class="current-price">₪299.00</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="amazon-echo-show-8.html" class="product-link">
+                            <img src="امازون ٨.jpeg" class="card-img-top" alt="Amazon Echo Show 8">
+                            <div class="card-body">
+                                <h5 class="card-title">أمازون أليكسا إيكو شو 8 الجيل الثاني</h5>
+                                <p class="card-text">Amazon Echo Show 8 2nd Gen HD and 13 MP camera</p>
+                                <div class="price-container">
+                                    <span class="current-price">₪600.00</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="amazon-echo-studio.html" class="product-link">
+                            <img src="echo studio1.jpg" class="card-img-top" alt="Amazon Echo Studio">
+                            <div class="card-body">
+                                <h5 class="card-title">Amazon Echo Studio</h5>
+                                <p class="card-text">أفضل جودة صوت من أمازون مع صوت ثلاثي الأبعاد ومكبر صوت عالي الجودة.</p>
+                                <div class="price-container">
+                                    <span class="current-price">₪999.00</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Door Sensor Section -->
+        <section id="door-sensor" class="product-section">
+            <h2 class="section-title">حساسات الأبواب الذكية</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="smart-door-sensor.html" class="product-link">
+                            <img src="smart door sensor.jpg" class="card-img-top" alt="Smart Door Sensor">
+                            <div class="card-body">
+                                <h5 class="card-title">حساس الأبواب والشبابيك سمارت</h5>
+                                <p class="card-text">يتنبه عند فتح أو إغلاق الأبواب والنوافذ، يرسل إشعارات فورية لهاتفك</p>
+                                <div class="price-container">
+                                    <span class="old-price">₪120.00</span>
+                                    <span class="current-price">₪100.00</span>
+                                </div>
+                                <div class="discount-badge">خصم 17%</div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="smart-door-lock.html" class="product-link">
+                            <img src="قفل الباب الذكي.jpg" class="card-img-top" alt="Smart Door Lock">
+                            <div class="card-body">
+                                <h5 class="card-title">قفل الباب الذكي</h5>
+                                <p class="card-text">قفل إلكتروني ذكي يتحكم به عبر الهاتف، بدون الحاجة لمفتاح تقليدي.</p>
+                                <div class="price-container">
+                                    <span class="current-price">₪399.00</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="smart-doorbell.html" class="product-link">
+                            <img src="جرس الباب الذكي مع كاميرا.webp" class="card-img-top" alt="Smart Doorbell">
+                            <div class="card-body">
+                                <h5 class="card-title">جرس الباب الذكي مع كاميرا</h5>
+                                <p class="card-text">جرس باب ذكي بكاميرا مدمجة، يتيح لك رؤية الزوار والتحدث معهم عن بعد.</p>
+                                <div class="price-container">
+                                    <span class="current-price">₪299.00</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Remote Controls Section -->
+        <section id="remotes" class="product-section">
+            <h2 class="section-title">الريموتات الذكية</h2>
+            <div class="row">
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="smart-switch.html" class="product-link">
+                            <img src="سمارت سويتش.jpg" class="card-img-top" alt="Smart Switch">
+                            <div class="card-body">
+                                <h5 class="card-title">مفاتيح إضاءة لمس سمارت Avatto Wifi</h5>
+                                <p class="card-text">تحكم بإضاءة منزلك أو محلك التجاري عن طريق موبايلك من اي مكان في العالم</p>
+                                <div class="price-container">
+                                    <span class="old-price">₪160.00</span>
+                                    <span class="current-price">₪99.00</span>
+                                </div>
+                                <div class="discount-badge">خصم 38%</div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="smart-socket.html" class="product-link">
+                            <img src="الفيشة الذكية.jpeg" class="card-img-top" alt="Smart Socket">
+                            <div class="card-body">
+                                <h5 class="card-title">إبريز كهرباء سمارت مع مراقبة استهلاك الكهرباء</h5>
+                                <p class="card-text">التحكم من موبايلك بأي جهاز كهربائي ومراقبة استهلاك الكهرباء</p>
+                                <div class="price-container">
+                                    <span class="old-price">₪150.00</span>
+                                    <span class="current-price">₪90.00</span>
+                                </div>
+                                <div class="discount-badge">خصم 40%</div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="smart-ir-remote.html" class="product-link">
+                            <img src="سمارت ار.jpeg" class="card-img-top" alt="Smart IR Remote">
+                            <div class="card-body">
+                                <h5 class="card-title">ريموت IR سمارت</h5>
+                                <p class="card-text">ريموت ذكي يعمل بالأشعة تحت الحمراء للتحكم في جميع الأجهزة المنزلية.</p>
+                                <div class="price-container">
+                                    <span class="old-price">₪120.00</span>
+                                    <span class="current-price">₪80.00</span>
+                                </div>
+                                <div class="discount-badge">خصم 33%</div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TV Remotes Section -->
+        <section id="tv-remotes" class="product-section">
+            <h2 class="section-title">ريموتات التلفزيون الذكية</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="lg-magic-remote.html" class="product-link">
+                            <img src="ريموت LG Magic Remote .jpg" class="card-img-top" alt="LG Magic Remote">
+                            <div class="card-body">
+                                <h5 class="card-title">ريموت LG Magic Remote</h5>
+                                <p class="card-text">ريموت ذكي مع تحكم بالإيماءات والصوت، متوافق مع أحدث شاشات LG.</p>
+                                <div class="price-container">
+                                    <span class="current-price">₪179.00</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="lg-standard-remote.html" class="product-link">
+                            <img src="ريموت LG القياسي الذكي.jpeg" class="card-img-top" alt="LG Standard Remote">
+                            <div class="card-body">
+                                <h5 class="card-title">ريموت LG القياسي الذكي</h5>
+                                <p class="card-text">ريموت أساسي ذكي لشاشات LG، مع أزرار مخصصة للتطبيقات الشائعة.</p>
+                                <div class="price">99 شيكل</div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="samsung-smart-remote.html" class="product-link">
+                            <img src="ريموت Samsung Smart Remote.jpeg" class="card-img-top" alt="Samsung Smart Remote">
+                            <div class="card-body">
+                                <h5 class="card-title">ريموت Samsung Smart Remote</h5>
+                                <p class="card-text">ريموت ذكي متطور مع تحكم صوتي، متوافق مع أحدث شاشات Samsung.</p>
+                                <div class="price-container">
+                                    <span class="current-price">₪199.00</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card product-card h-100">
+                        <a href="samsung_solar_remote.html" class="product-link">
+                            <img src="ريموت Samsung solar Remote.jpeg" class="card-img-top" alt="Samsung Solar Remote">
+                            <div class="card-body">
+                                <h5 class="card-title">ريموت Samsung Solar Remote</h5>
+                                <p class="card-text">ريموت صديق للبيئة يعمل بالطاقة الشمسية، مع تحكم صوتي وشاشة لمس.</p>
+                                <div class="price-container">
+                                    <span class="current-price">₪149.00</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Features Section -->
+    <section class="features-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">لماذا تختار منتجاتنا؟</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-shipping-fast fa-3x text-primary"></i>
+                        </div>
+                        <h4>شحن سريع</h4>
+                        <p>نوفر شحناً سريعاً لجميع مناطق غزة خلال 24-48 ساعة</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                        </div>
+                        <h4>ضمان الجودة</h4>
+                        <p>جميع منتجاتنا أصلية ومضمونة مع ضمان لمدة عام على جميع المنتجات</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-headset fa-3x text-primary"></i>
+                        </div>
+                        <h4>دعم فني</h4>
+                        <p>فريق دعم فني متخصص على مدار الساعة لمساعدتك في أي وقت</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">تواصل معنا</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-phone fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">اتصل بنا مباشرة</h5>
+                            <p class="card-text">
+                                <a href="tel:097599160308" class="text-decoration-none">097599160308</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-envelope fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">راسلنا عبر البريد</h5>
+                            <p class="card-text">
+                                <a href="mailto:smarthomegaza6@gmail.com" class="text-decoration-none">smarthomegaza6@gmail.com</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-map-marker-alt fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">زيارتنا</h5>
+                            <p class="card-text">
+                                <a href="https://www.google.com/maps/search/?api=1&query=دير+البلح،+غزة،+فلسطين" target="_blank" class="text-decoration-none">دير البلح، غزة، فلسطين</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-6 mx-auto">
+                    <div class="card">
+                        <div class="card-body">
+                            <form>
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">الاسم</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">الرسالة</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">إرسال</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>متجر البيت الذكي</h5>
+                    <p>نوفر أفضل المنتجات الذكية لجعل حياتك أسهل وأكثر راحة.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white text-decoration-none">الرئيسية</a></li>
+                        <li><a href="#products" class="text-white text-decoration-none">المنتجات</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>تواصل معنا</h5>
+                    <p><i class="fas fa-phone"></i> <a href="tel:097599160308" class="text-white">097599160308</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:smarthomegaza6@gmail.com" class="text-white">smarthomegaza6@gmail.com</a></p>
+                    <div class="social-links mt-3">
+                        <a href="https://www.facebook.com/profile.php?id=100092238106976" target="_blank" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="https://wa.me/972599160308" target="_blank" class="text-white me-3"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-white my-4">
+            <div class="text-center">
+                <p>&copy; 2023 متجر البيت الذكي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Shopping Cart Functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        updateCartCount();
+
+        function updateCartCount() {
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+            }
+        }
+
+        function addToCart(productName, productPrice) {
+            const existingProduct = cart.find(item => item.name === productName);
+
+            if (existingProduct) {
+                existingProduct.quantity += 1;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: productPrice,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`تم إضافة ${productName} إلى السلة`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background-color: #4CAF50;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 5px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+                z-index: 1000;
+                animation: fadeIn 0.3s, fadeOut 0.5s 2.5s;
+                animation-fill-mode: forwards;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 3000);
+        }
+
+        // Add animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0); }
+                to { opacity: 0; transform: translateY(20px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Back to Top Button
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        const navbarToggler = document.querySelector('.navbar-toggler');
+                        navbarToggler.click();
+                    }
+                }
+            });
+        });
+
+        // Add event listeners to all "Add to Cart" buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const addToCartButtons = document.querySelectorAll('.btn-primary');
+
+            addToCartButtons.forEach(button => {
+                if (button.textContent.includes('أضف للسلة')) {
+                    button.addEventListener('click', function() {
+                        const productCard = this.closest('.product-card');
+                        const productName = productCard.querySelector('.card-title').textContent;
+                        const priceElement = productCard.querySelector('.current-price, .price');
+                        const productPrice = priceElement ? priceElement.textContent : '0';
+
+                        addToCart(productName, productPrice);
+                    });
+                }
+            });
+
+            // Cart link click event
+            const cartLink = document.getElementById('cart-link');
+            if (cartLink) {
+                cartLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showCartModal();
+                });
+            }
+        });
+
+        function showCartModal() {
+            // Create modal if it doesn't exist
+            let cartModal = document.getElementById('cart-modal');
+            if (!cartModal) {
+                cartModal = createCartModal();
+                document.body.appendChild(cartModal);
+            }
+
+            // Update cart content
+            updateCartContent();
+
+            // Show modal
+            const modal = new bootstrap.Modal(cartModal);
+            modal.show();
+        }
+
+        function createCartModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal fade';
+            modal.id = 'cart-modal';
+            modal.setAttribute('tabindex', '-1');
+            modal.setAttribute('aria-hidden', 'true');
+
+            modal.innerHTML = `
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">سلة التسوق</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div id="cart-content">
+                                <!-- Cart items will be inserted here -->
+                            </div>
+                            <div class="mt-3 text-end">
+                                <h5>الإجمالي: <span id="cart-total">0 شيكل</span></h5>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                            <button type="button" class="btn btn-primary" id="checkout-btn">إتمام الطلب</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Add event listener to checkout button
+            modal.querySelector('#checkout-btn').addEventListener('click', function() {
+                checkout();
+            });
+
+            return modal;
+        }
+
+        function updateCartContent() {
+            const cartContent = document.getElementById('cart-content');
+            const cartTotal = document.getElementById('cart-total');
+
+            if (!cartContent || !cartTotal) return;
+
+            if (cart.length === 0) {
+                cartContent.innerHTML = '<p class="text-center">سلة التسوق فارغة</p>';
+                cartTotal.textContent = '0 شيكل';
+                return;
+            }
+
+            let html = '<div class="list-group">';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                // Extract numeric value from price string
+                const priceValue = parseFloat(item.price.replace(/[^0-9.]/g, ''));
+                const itemTotal = priceValue * item.quantity;
+                total += itemTotal;
+
+                html += `
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">${item.name}</h6>
+                            <small>${item.price} × ${item.quantity}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary rounded-pill">${itemTotal.toFixed(2)} شيكل</span>
+                            <button class="btn btn-sm btn-danger ms-2" onclick="removeFromCart(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            cartContent.innerHTML = html;
+            cartTotal.textContent = `${total.toFixed(2)} شيكل`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartContent();
+            showNotification('تم حذف المنتج من السلة');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('سلة التسوق فارغة');
+                return;
+            }
+
+            // Here you would normally send the cart data to your server
+            // For this example, we'll just show a notification and clear the cart
+            showNotification('تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+
+            // Close the modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('cart-modal'));
+            modal.hide();
+        }
+    </script>
+  <!-- Floating Support Button -->
+  <a href="tel:097599160308" class="support-button" title="دعم فني">
+    <i class="fas fa-headset"></i>
+  </a>
+
+</body>
+</html>
